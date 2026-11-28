@@ -1165,6 +1165,41 @@ html { scroll-behavior: smooth; }
 .demo-tags { margin-top: 12px !important; }
 
 
+
+/* AJUSTES: ícones no topo do hero, cartão sem coluna lateral, ferramentas */
+.hs-socials { position: absolute; top: 140px; right: 56px; display: flex; gap: 12px; z-index: 2; }
+.hs-socials .soul-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 10px; color: #f1e6cf; transition: border-color .2s; }
+.hs-socials .soul-btn:hover { border-color: var(--ember); }
+.hs-socials .soul-btn svg { width: 18px; height: 18px; }
+.hs-socials .soul-btn.s-email { color: #EA4335; }
+.hs-socials .soul-btn.s-twitter { color: #FFFFFF; }
+.hs-socials .soul-btn.s-discord { color: #5865F2; }
+.hs-socials .soul-btn.s-instagram { color: #E1306C; }
+.hs-group { top: 200px; }
+.tools-row { margin-top: 16px; }
+.tools-label { display: block; font-family: var(--font-head); font-size: 13px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.tools-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tools-chips span { padding: 6px 12px; border: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+
+/* AJUSTES: cartão da esquerda removido; bio e ferramentas no topo do hero */
+.hero-grid { grid-template-columns: minmax(0, 1100px) !important; justify-content: center; }
+.hs-bio { position: absolute; right: 56px; top: 56%; width: 340px; text-align: center; }
+.hs-bio p { margin: 12px 0 16px; font-family: var(--font-body); font-size: 16px; line-height: 1.5; color: var(--muted); }
+.hs-exp { font-family: var(--font-head); font-size: 36px; color: var(--gold2); }
+.hs-exp span { font-size: 13px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-left: 8px; }
+.hs-bio .tools-label { margin-bottom: 10px; }
+@media (max-width: 900px) { .hs-bio { right: 20px; left: 20px; width: auto; top: auto; bottom: 36vh; } }
+
+/* AJUSTES: ordem WOLFF → frase → cartão → descrição → ferramentas; experiência à esquerda */
+.hs-group { top: 120px; right: 56px; width: 340px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.hs-group .hs-tagline { position: relative; right: auto; top: auto; display: block !important; max-width: 340px; text-align: right; }
+.hs-group .hs-card { position: relative; right: auto; top: auto; width: 100%; }
+.hs-group .hs-bio { position: relative; right: auto; top: auto; left: auto; bottom: auto; width: 100%; text-align: center; margin-top: 4px; }
+.hs-exp { position: absolute; left: 56px; top: 72%; text-align: left; }
+@media (max-width: 900px) {
+  .hs-group { top: 12%; left: 20px; right: 20px; width: auto; }
+  .hs-exp { left: 24px; top: 78%; }
+}
 </style>
 </head>
 <body>
@@ -1217,6 +1252,20 @@ html { scroll-behavior: smooth; }
 
 <!-- HERO -->
 <section class="hero-stage" id="top">
+  <div class="hs-socials">
+    <a href="mailto:rafaelwolffluizx@gmail.com" class="soul-btn s-email" title="Email">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </a>
+    <a href="https://x.com/RafaelW0lffLuiz" class="soul-btn s-twitter" title="Twitter" target="_blank">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.73-8.835L1.254 2.25H8.08l4.259 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+    <a href="https://discord.com/users/wolffxs" class="soul-btn s-discord" title="Discord" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.045.032.059a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          </a>
+    <a href="https://www.instagram.com/rafael_wolff.zx/" class="soul-btn s-instagram" title="Instagram" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+  </div>
   <div class="hs-corner tl"></div><div class="hs-corner tr"></div>
   <div class="hs-corner bl"></div><div class="hs-corner br"></div>
   <div class="hs-line" style="left:25%"></div>
@@ -1234,10 +1283,11 @@ html { scroll-behavior: smooth; }
     <a href="#contact">Contact</a>
   </div>
 
-  <div class="hs-tagline">Raised from the ashes.<br><em>Forged in short form.</em></div>
+  <div class="hs-exp">1y 8m <span>Experience</span></div>
 
   <div class="hs-group">
     <div class="hs-mark">W<span>olff</span></div>
+    <div class="hs-tagline">Raised from the ashes.<br><em>Forged in short form.</em></div>
     <a class="hs-card" href="#reel">
     <img src="arpia.png" alt="Rafael Wolff">
     <div>
@@ -1246,7 +1296,17 @@ html { scroll-behavior: smooth; }
     </div>
     <span class="hs-play" aria-hidden="true">▶</span>
   </a>
+    <div class="hs-bio">
+      <p>I'm 22, and I work at Alicerce, part of Grupo Zeus do Brasil, as an Audiovisual Producer in the marketing sector, with 1 year and 8 months of experience in the field.</p>
+      <div class="tools-label">Tools</div>
+    <div class="tools-chips"><span>Claude</span><span>Higgsfield</span><span>Envato</span><span>Monday</span><span>Trello</span></div>
+    </div>
   </div>
+
+  
+  
+
+  
 </section>
 
 <!-- MARQUEE: CLIENTES E PROGRAMAS -->
@@ -1279,40 +1339,7 @@ html { scroll-behavior: smooth; }
 <!-- REEL (perfil + player) -->
 <section class="reel" id="reel">
   <div class="hero-grid">
-    <!-- PROFILE TABLET -->
-    <div class="profile-tablet">
-      <div class="profile-row">
-        <!-- Side social icons -->
-        <div class="side-souls">
-          <a href="mailto:rafaelwolffluizx@gmail.com" class="soul-btn s-email" title="Email">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-          </a>
-          <a href="https://x.com/RafaelW0lffLuiz" class="soul-btn s-twitter" title="Twitter" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.73-8.835L1.254 2.25H8.08l4.259 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="https://discord.com/users/wolffxs" class="soul-btn s-discord" title="Discord" target="_blank">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.045.032.059a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/rafael_wolff.zx/" class="soul-btn s-instagram" title="Instagram" target="_blank">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
-          </a>
-        </div>
-
-        <!-- Photo -->
-        <div class="profile-photo">
-          <img src="arpia.png" alt="Rafael Wolff">
-        </div>
-      </div>
-
-      <div class="profile-info">
-        <div class="profile-name">Rafael Wolff</div>
-        <div class="profile-stat">
-          <span class="profile-stat-n">2+</span>
-          <span class="profile-stat-l">Years of Trial</span>
-        </div>
-      </div>
-        <p class="profile-bio">I work at Grupo Zeus do Brasil, a group of 6 companies, on the marketing team, creating content for Sólida, Zeus do Brasil, Segurimax and Alicerce.</p>
-</div>
+    
 
     <!-- FEATURED VIDEO -->
     <div class="scroll-wrap">
