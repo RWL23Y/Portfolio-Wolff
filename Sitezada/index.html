@@ -141,7 +141,7 @@ a { text-decoration: none; color: inherit; }
   transform: translate(-50%, -50%);
   object-fit: cover;
   pointer-events: none;
-  animation: vid-breathe 3s ease-in-out infinite;
+  opacity: 0.9;
 }
 @keyframes vid-breathe {
   0%   { opacity: 0; }
@@ -869,16 +869,6 @@ a { text-decoration: none; color: inherit; }
 .side-souls .soul-btn.s-discord   { color: #5865F2; }
 .side-souls .soul-btn.s-instagram { color: #E1306C; }
 .side-souls .soul-btn:hover { background: rgba(255,255,255,0.06); }
-/* GATINHO NO FUNDO */
-.bg-cat {
-  position: fixed; right: 4%; bottom: 3%;
-  width: 170px; height: auto;
-  color: var(--gold);
-  opacity: 0.13;
-  z-index: 0;
-  pointer-events: none;
-}
-.bg-cat svg { width: 100%; height: auto; display: block; }
 
 /* AJUSTES DE LEITURA */
 .sec-eyebrow { font-size: 14px; letter-spacing: 0.3em; }
@@ -915,6 +905,266 @@ a { text-decoration: none; color: inherit; }
 .plan-desc { font-size: 16px; }
 .plan-perks li { font-size: 15px; }
 .plan-btn { font-size: 13px; }
+
+/* ===================== REDESIGN: ENTRADA, TOPO, HERO, FAIXA, DEMO, PACOTES, CTA ===================== */
+html { scroll-behavior: smooth; }
+#top, #reel, #long, #short, #pricing, #contact { scroll-margin-top: 90px; }
+
+/* Entrada: mulher da fogueira à esquerda, fogueira no centro */
+.entry-firekeeper {
+  position: absolute; left: 3vw; bottom: 0;
+  height: 84vh; max-height: 840px; width: auto; object-fit: contain;
+  z-index: 2; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 82%);
+          mask-image: radial-gradient(ellipse at center, #000 55%, transparent 82%);
+  filter: drop-shadow(0 0 30px rgba(200,96,26,.25));
+}
+@media (max-width: 760px) {
+  .entry-firekeeper { height: 50vh; left: -8vw; opacity: .55; }
+}
+
+/* Topo fixo estilo pílula */
+.top-nav {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+  z-index: 500; width: min(1040px, calc(100% - 28px));
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 9px 10px 9px 14px; border-radius: 999px;
+  background: rgba(12,9,7,.72);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+}
+.tn-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--gold2); font-family: var(--font-head); font-size: 15px; letter-spacing: .12em; }
+.tn-logo { width: 30px; height: 30px; border-radius: 8px; background: var(--ember); color: #120b06; display: grid; place-items: center; font-family: var(--font-title); font-size: 15px; }
+.tn-links { display: flex; gap: 26px; }
+.tn-links a { color: #cfc3ae; text-decoration: none; font-family: var(--font-body); font-size: 14px; transition: color .2s; }
+.tn-links a:hover { color: var(--gold2); }
+.tn-cta { background: #F4EDE0; color: #120b06; text-decoration: none; font-family: var(--font-body); font-weight: 600; font-size: 14px; padding: 9px 18px; border-radius: 999px; white-space: nowrap; }
+
+/* Hero estilo Anamorph (sem foto de fundo) */
+.hero-stage { position: relative; min-height: 100vh; min-height: 100svh; width: 100%; overflow: hidden; z-index: 1; }
+.hs-corner { position: absolute; width: 22px; height: 22px; border: 0 solid rgba(241,230,207,.5); }
+.hs-corner.tl { top: 92px; left: 22px; border-top-width: 1px; border-left-width: 1px; }
+.hs-corner.tr { top: 92px; right: 22px; border-top-width: 1px; border-right-width: 1px; }
+.hs-corner.bl { bottom: 22px; left: 22px; border-bottom-width: 1px; border-left-width: 1px; }
+.hs-corner.br { bottom: 22px; right: 22px; border-bottom-width: 1px; border-right-width: 1px; }
+.hs-line { position: absolute; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, transparent, rgba(184,149,58,.22) 20%, rgba(184,149,58,.22) 80%, transparent); }
+.hs-ruler { position: absolute; top: 96px; left: 56px; right: 56px; display: flex; justify-content: space-between; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.hs-rec { position: absolute; top: 132px; left: 56px; display: flex; align-items: center; gap: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .08em; color: #f1e6cf; }
+.hs-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e0412a; box-shadow: 0 0 10px #e0412a; animation: blink 1.6s ease infinite; }
+.hs-status { position: absolute; top: 124px; right: 56px; }
+.hs-services { position: absolute; left: 56px; top: 40%; display: flex; flex-direction: column; gap: 6px; }
+.hs-label { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.hs-services a { width: fit-content; font-family: var(--font-body); font-size: clamp(18px, 1.9vw, 26px); line-height: 1.25; color: #f1e6cf; text-decoration: none; transition: color .2s, transform .2s; }
+.hs-services a:hover { color: var(--ember2); transform: translateX(6px); }
+.hs-card { position: absolute; right: 56px; top: 22%; width: 300px; display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 10px; border: 1px solid var(--border); border-radius: 14px; background: rgba(12,9,7,.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-decoration: none; color: inherit; transition: border-color .25s; }
+.hs-card:hover { border-color: var(--ember); }
+.hs-card img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: #0b0a08; flex-shrink: 0; }
+.hs-card-name { font-family: var(--font-head); font-size: 16px; letter-spacing: .04em; color: #f1e6cf; }
+.hs-card-sub { font-family: var(--font-lore); font-style: italic; font-size: 14px; color: var(--ember2); }
+.hs-play { margin-left: auto; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; color: var(--gold2); font-size: 12px; }
+.hs-tagline { position: absolute; right: 56px; top: 40%; max-width: 420px; text-align: right; font-family: var(--font-body); font-size: clamp(16px, 1.6vw, 22px); line-height: 1.35; color: var(--muted); }
+.hs-tagline em { font-style: normal; color: #f1e6cf; }
+.hs-mark { position: absolute; left: 0; right: 0; bottom: 2vh; text-align: center; font-family: var(--font-title); font-size: clamp(90px, 25vw, 400px); line-height: .8; letter-spacing: .02em; white-space: nowrap; color: #f1e6cf; pointer-events: none; user-select: none; }
+.hs-mark span { color: var(--ember2); text-shadow: 0 0 60px rgba(224,120,32,.45); }
+@media (max-width: 900px) {
+  .hs-line, .hs-ruler, .hs-rec { display: none; }
+  .hs-tagline { display: none; }
+  .hs-card { top: 14%; width: min(280px, 60vw); right: 20px; }
+  .hs-services { top: 36%; left: 24px; }
+  .hs-corner { display: none; }
+  .hs-mark { font-size: clamp(70px, 30vw, 180px); bottom: 6vh; }
+  .hs-status { top: auto; bottom: 48vh; left: 24px; right: auto; }
+  .top-nav .tn-links { display: none; }
+}
+
+/* Faixa de clientes e programas */
+.mq-wrap { padding: 46px 0 10px; position: relative; z-index: 1; }
+.mq-label { font-family: var(--font-head); font-size: 14px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 18px; }
+.marquee { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 22px 0; background: rgba(8,6,4,.55); }
+.marquee-track { display: flex; width: max-content; animation: mq-scroll 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.mq-group { display: flex; align-items: center; gap: 64px; padding-right: 64px; }
+.mq-item { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; font-family: var(--font-head); font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: #cfc3ae; }
+.mq-item img { height: 30px; width: auto; }
+.mq-item .attr-badge { width: 30px; height: 30px; font-size: 12px; border-radius: 5px; }
+@keyframes mq-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Reel (perfil + player) */
+.reel { position: relative; z-index: 1; max-width: 1300px; margin: 0 auto; padding: 40px 6% 10px; }
+
+/* Short Form: demonstração */
+.demo { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.1fr); gap: 36px; align-items: start; margin: 10px 0 44px; }
+.demo-list { display: flex; flex-direction: column; gap: 14px; }
+.demo-tab { display: flex; align-items: center; gap: 18px; padding: 22px 24px; text-align: left; font: inherit; color: var(--muted); background: rgba(14,11,8,.7); border: 1px solid var(--border); cursor: pointer; transition: all .25s; }
+.demo-tab:hover { border-color: var(--gold); }
+.demo-tab.active { border-color: var(--ember); color: #f1e6cf; background: rgba(200,96,26,.08); }
+.demo-num { width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.demo-tab.active .demo-num { background: var(--ember); border-color: var(--ember); color: #120b06; }
+.demo-txt b { display: block; font-family: var(--font-head); font-size: 18px; font-weight: 600; letter-spacing: .04em; }
+.demo-txt em { display: block; margin-top: 4px; font-style: normal; font-size: 14px; opacity: .85; }
+.demo-stage { padding: 18px; background: rgba(10,8,6,.7); border: 1px solid var(--border); border-radius: 16px; }
+.demo-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+.demo-head span { display: flex; align-items: center; gap: 8px; }
+.phone { position: relative; width: min(280px, 72vw); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 34px; border: 8px solid #1b1713; background: #000; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(184,149,58,.2); }
+.phone iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.demo-empty { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; background: #000; font-family: var(--font-head); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.demo-empty.show { display: flex; }
+.demo-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.demo-tags span { padding: 6px 12px; border: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+@media (max-width: 900px) { .demo { grid-template-columns: 1fr; } }
+
+/* Pacotes no layout da referência (cards limpos, check icons) */
+.plans-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+.plan-card { clip-path: none !important; transform: none !important; display: flex; flex-direction: column; border-radius: 18px; padding: 30px 26px 28px; background: linear-gradient(180deg, rgba(22,18,14,.95), rgba(10,8,6,.95)); border: 1px solid var(--border); }
+.plan-card .plan-btn { margin-top: auto; }
+.plan-featured { border-color: var(--ember) !important; box-shadow: 0 0 46px rgba(200,96,26,.22); }
+.plan-featured .plan-btn { background: var(--ember); color: #120b06; border-color: var(--ember); }
+.chk { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 10px; border-radius: 50%; background: rgba(200,96,26,.18); color: var(--ember2); font-size: 11px; vertical-align: middle; }
+@media (max-width: 900px) { .plans-grid { grid-template-columns: 1fr; } }
+
+/* CTA final estilo referência */
+.cta-block { position: relative; z-index: 1; max-width: 1200px; margin: 40px auto 20px; padding: 0 6%; }
+.cta-panel { position: relative; overflow: hidden; padding: 72px 40px; text-align: center; border-radius: 28px; border: 1px solid rgba(200,96,26,.28); background: radial-gradient(ellipse at center, rgba(200,96,26,.28) 0%, rgba(40,14,8,.85) 45%, rgba(10,8,6,.96) 75%); }
+.cta-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(0,0,0,.45); border: 1px solid var(--border); font-family: var(--font-body); font-size: 14px; color: #f1e6cf; }
+.cta-title { max-width: 880px; margin: 26px auto 16px; font-family: var(--font-title); font-weight: 400; font-size: clamp(28px, 4vw, 52px); line-height: 1.15; color: #f1e6cf; }
+.cta-title span { color: var(--ember2); }
+.cta-sub { max-width: 560px; margin: 0 auto 30px; font-family: var(--font-body); font-size: 17px; line-height: 1.5; color: var(--muted); }
+.cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.cta-primary { padding: 15px 28px; border-radius: 999px; background: var(--ember); color: #120b06; text-decoration: none; font-family: var(--font-body); font-weight: 600; font-size: 15px; box-shadow: 0 0 30px rgba(200,96,26,.45); transition: transform .2s; }
+.cta-primary:hover { transform: translateY(-2px); }
+.cta-ghost { padding: 15px 24px; border-radius: 999px; border: 1px solid rgba(241,230,207,.25); color: #f1e6cf; text-decoration: none; font-family: var(--font-body); font-size: 15px; }
+.cta-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; margin-top: 30px; font-family: var(--font-body); font-size: 14px; color: var(--muted); }
+.cta-points span::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; vertical-align: middle; }
+
+/* Efeito de subir (cards do Long Form) */
+.lf-card { position: relative; }
+.lf-card.rise { opacity: 0; transform: translateY(90px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.lf-card.rise.in { opacity: 1; transform: none; }
+.lf-card.rise.in:hover { transform: translateY(-4px); }
+.lf-tag { position: absolute; top: 10px; left: 10px; z-index: 3; padding: 4px 8px; background: rgba(0,0,0,.6); border: 1px solid var(--border); font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .06em; color: #f1e6cf; }
+@media (prefers-reduced-motion: reduce) { .lf-card.rise { opacity: 1; transform: none; transition: none; } }
+
+/* AJUSTES: player maior, grupo de marca+cartão, demo com carrossel dentro do painel */
+.reel { max-width: 1600px; }
+.video-frame { aspect-ratio: 16 / 8; }
+.hs-mark { position: static; font-size: clamp(56px, 6vw, 92px); line-height: .9; letter-spacing: .02em; text-align: right; white-space: nowrap; color: #f1e6cf; pointer-events: none; user-select: none; }
+.hs-group { position: absolute; right: 56px; top: 120px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.hs-group .hs-card { position: relative; right: auto; top: auto; }
+.demo { grid-template-columns: 1fr; margin: 10px 0 40px; }
+.demo-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.demo-stage { position: relative; padding: 18px 18px 22px; }
+.demo-stage .vessels-track { padding: 1.25rem 0 0; }
+.demo-stage .vessels-nav { margin-top: 1rem; }
+@media (max-width: 900px) {
+  .demo-list { grid-template-columns: 1fr; }
+  .hs-group { top: 12%; right: 20px; }
+  .hs-mark { font-size: clamp(48px, 16vw, 110px); }
+}
+.cta-points { margin: 22px 0 0; }
+.profile-bio { margin-top: 12px; font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 320px; }
+
+/* Mulher da fogueira: agora dentro do hero, após a entrada */
+.hs-firekeeper { position: absolute; left: 0; bottom: 0; height: 78vh; max-height: 820px; width: auto; object-fit: contain; z-index: 0; pointer-events: none; opacity: .92; filter: drop-shadow(0 0 28px rgba(200,96,26,.28)); }
+@media (max-width: 900px) { .hs-firekeeper { left: 6%; height: 52vh; opacity: .45; } }
+
+/* AUMENTO PROPORCIONAL */
+.section { max-width: 1500px; }
+.hero-grid { grid-template-columns: 400px 1fr; gap: 2.5rem; }
+.profile-name { font-size: 36px; }
+.profile-stat-n { font-size: 36px; }
+.profile-stat-l { font-size: 13px; }
+.profile-bio { font-size: 16px; max-width: 360px; }
+.sec-title { font-size: clamp(48px, 5.4vw, 84px); }
+.sec-eyebrow { font-size: 16px; }
+.scroll-title { font-size: 26px; }
+.scroll-desc { font-size: 16px; }
+.scroll-cat { font-size: 13px; }
+.yt-btn { font-size: 15px; padding: 14px 30px; }
+.lf-title { font-size: 17px; }
+.lf-cat { font-size: 12px; }
+.lf-tab, .feat-tab { font-size: 15px; padding: 14px 30px; }
+.tn-links a { font-size: 16px; }
+.tn-cta { font-size: 16px; padding: 11px 22px; }
+.hs-services a { font-size: clamp(22px, 2.3vw, 32px); }
+.hs-tagline { font-size: clamp(19px, 1.9vw, 26px); }
+.hs-card { width: 340px; }
+.hs-card-name { font-size: 18px; }
+.hs-card-sub { font-size: 16px; }
+.mq-item { font-size: 19px; }
+.mq-item img { height: 38px; }
+.mq-item .attr-badge { width: 38px; height: 38px; font-size: 15px; }
+.mq-label { font-size: 16px; }
+.demo-tab { padding: 28px 30px; }
+.demo-txt b { font-size: 22px; }
+.demo-txt em { font-size: 16px; }
+.demo-tags span { font-size: 15px; }
+.plan-name { font-size: 27px; }
+.plan-price { font-size: 56px; }
+.plan-unit { font-size: 19px; }
+.plan-sub { font-size: 17px; }
+.plan-desc { font-size: 18px; }
+.plan-perks li { font-size: 17px; }
+.plan-btn { font-size: 15px; padding: 14px 20px; }
+.trial-title { font-size: 20px; }
+.trial-sub { font-size: 17px; }
+.cta-title { font-size: clamp(36px, 4.9vw, 66px); }
+.cta-sub { font-size: 20px; }
+.cta-primary, .cta-ghost { font-size: 17px; }
+.cta-points { font-size: 16px; }
+.hs-firekeeper { height: 88vh; max-height: 980px; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .sec-title { font-size: clamp(40px, 11vw, 60px); } }
+
+/* CARROSSEL DE SHORTS: centralizado e menor */
+.demo { max-width: 780px; margin: 10px auto 40px; }
+.demo-stage { padding: 16px 16px 20px; }
+.vessels-view { overflow: hidden; width: 100%; }
+.vessels-track { justify-content: flex-start !important; gap: 24px; padding: 1.25rem 0 0; transition: transform .5s ease; }
+.vessel-media { width: 200px !important; height: 356px !important; }
+.demo-stage .vessels-nav { margin-top: .8rem; }
+
+/* AJUSTES: 3 cards visíveis, abas menores, centralização */
+#short { text-align: center; }
+#short .sec-eyebrow, #short .sec-title { text-align: center; }
+.demo { width: min(680px, 100%); margin: 10px auto 40px; }
+.demo-list { gap: 10px; }
+.demo-tab { padding: 10px 14px; gap: 10px; }
+.demo-num { width: 26px; height: 26px; font-size: 10px; }
+.demo-txt b { font-size: 14px; }
+.demo-txt em { font-size: 12px; margin-top: 2px; }
+.vessels-view { width: 660px; max-width: 100%; margin: 0 auto; overflow: hidden; }
+.vessel.active { transform: scale(1.14) !important; }
+.vessel:not(.active) { transform: scale(.86) !important; }
+.profile-info { text-align: center; }
+.profile-stat { justify-content: center; }
+.profile-bio { margin: 12px auto 0; max-width: 100%; text-align: center; }
+
+/* AJUSTES: título à esquerda, carrossel maior e centralizado */
+#short .sec-eyebrow, #short .sec-title { text-align: left; }
+.demo { width: min(880px, 100%); }
+.demo-stage { padding: 20px 20px 24px; }
+.vessels-view { width: 800px; max-width: 100%; }
+.vessel-media { width: 250px !important; height: 445px !important; }
+
+/* CARROSSEL MAIOR, COM ESTILO DO CTA; ABAS MANTIDAS COMO ESTÃO */
+.demo { width: 100%; max-width: 1140px; margin: 10px auto 40px; }
+.demo-list { width: min(880px, 100%); margin: 0 auto 26px; }
+.demo-stage {
+  width: 100%; margin: 0 auto; padding: 44px 30px 30px; border-radius: 28px;
+  border: 1px solid rgba(200,96,26,.28);
+  background: radial-gradient(ellipse at center, rgba(200,96,26,.28) 0%, rgba(40,14,8,.85) 45%, rgba(10,8,6,.96) 75%);
+}
+.vessels-view { width: 1000px; max-width: 100%; padding: 40px 0; margin: -40px auto; }
+.vessels-track { padding: 0; }
+.vessel-media { width: 290px !important; height: 516px !important; }
+
+/* AJUSTE DE ALTURA: o carrossel se adapta à altura da tela */
+.vessel-media { width: auto !important; height: min(516px, 50vh) !important; aspect-ratio: 9 / 16; }
+.demo-stage { padding: 26px 24px 22px !important; }
+.demo-head { margin-bottom: 12px !important; padding-bottom: 10px !important; }
+.demo-tags { margin-top: 12px !important; }
+
+
 </style>
 </head>
 <body>
@@ -953,34 +1203,81 @@ a { text-decoration: none; color: inherit; }
   </video>
 </div>
 
-<!-- GATINHO NO FUNDO -->
-<div class="bg-cat" aria-hidden="true">
-  <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-    <g fill="currentColor">
-      <path d="M100 250 C58 250 44 216 50 180 C56 140 72 120 100 116 C128 120 144 140 150 180 C156 216 142 250 100 250Z"/>
-      <circle cx="100" cy="86" r="42"/>
-      <path d="M62 62 L58 14 L94 46Z"/>
-      <path d="M138 62 L142 14 L106 46Z"/>
-      <path d="M150 232 C186 236 200 204 186 184 C180 176 170 182 174 192 C182 206 172 220 148 222Z"/>
-    </g>
-    <ellipse cx="84" cy="86" rx="5" ry="7" fill="var(--dark)"/>
-    <ellipse cx="116" cy="86" rx="5" ry="7" fill="var(--dark)"/>
-    <path d="M97 98 L103 98 L100 102Z" fill="var(--dark)"/>
-  </svg>
-</div>
+
+<!-- TOP NAV -->
+<nav class="top-nav" id="topNav">
+  <a class="tn-brand" href="#top"><span class="tn-logo">W</span><span>Wolff</span></a>
+  <div class="tn-links">
+    <a href="#short">Short Form</a>
+    <a href="#long">Long Form</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
 <!-- HERO -->
-<div class="hero">
-  <div class="hero-eyebrow">Content Video Editor</div>
-  <div class="hero-title">W<span class="fire">olff</span></div>
-  <div class="hero-tagline">"Raised from the ashes. Forged in short form."</div>
-  <div class="hero-status">
-    <div class="status-pill">
-      <div class="status-dot"></div>
-      Open to Long &amp; Short Form
-    </div>
+<section class="hero-stage" id="top">
+  <div class="hs-corner tl"></div><div class="hs-corner tr"></div>
+  <div class="hs-corner bl"></div><div class="hs-corner br"></div>
+  <div class="hs-line" style="left:25%"></div>
+  <div class="hs-line" style="left:50%"></div>
+  <div class="hs-line" style="left:75%"></div>
+  <div class="hs-ruler"><span>00:00</span><span>00:30</span><span>01:00</span><span>01:30</span><span>02:00</span></div>
+  <div class="hs-rec"><i class="hs-dot"></i><span id="recTC">REC 00:00:33:00</span></div>
+
+  <div class="hs-services">
+    <div class="hs-label">(01) — Services</div>
+    <a href="#short">Short Form</a>
+    <a href="#long">Long Form</a>
+    <a href="#reel">Motion Graphics</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
   </div>
 
+  <div class="hs-tagline">Raised from the ashes.<br><em>Forged in short form.</em></div>
+
+  <div class="hs-group">
+    <div class="hs-mark">W<span>olff</span></div>
+    <a class="hs-card" href="#reel">
+    <img src="arpia.png" alt="Rafael Wolff">
+    <div>
+      <div class="hs-card-name">Hey, I'm Rafael</div>
+      <div class="hs-card-sub">Chosen Undead · Video Editor</div>
+    </div>
+    <span class="hs-play" aria-hidden="true">▶</span>
+  </a>
+  </div>
+</section>
+
+<!-- MARQUEE: CLIENTES E PROGRAMAS -->
+<div class="mq-wrap">
+  <div class="mq-label">Clients &amp; Tools</div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="mq-group">
+        <span class="mq-item"><img src="sybilicone.png" alt="">Sybilcat</span>
+        <span class="mq-item">Alicerce</span>
+        <span class="mq-item"><img src="assets/premiere-pro.png" alt="">Premiere Pro</span>
+        <span class="mq-item"><img src="assets/after-effects.png" alt="">After Effects</span>
+        <span class="mq-item"><img src="assets/photoshop.png" alt="">Photoshop</span>
+        <span class="mq-item"><span class="attr-badge ai">Ai</span>Illustrator</span>
+        <span class="mq-item"><span class="attr-badge me">Me</span>Media Encoder</span>
+      </div>
+      <div class="mq-group" aria-hidden="true">
+        <span class="mq-item"><img src="sybilicone.png" alt="">Sybilcat</span>
+        <span class="mq-item">Alicerce</span>
+        <span class="mq-item"><img src="assets/premiere-pro.png" alt="">Premiere Pro</span>
+        <span class="mq-item"><img src="assets/after-effects.png" alt="">After Effects</span>
+        <span class="mq-item"><img src="assets/photoshop.png" alt="">Photoshop</span>
+        <span class="mq-item"><span class="attr-badge ai">Ai</span>Illustrator</span>
+        <span class="mq-item"><span class="attr-badge me">Me</span>Media Encoder</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REEL (perfil + player) -->
+<section class="reel" id="reel">
   <div class="hero-grid">
     <!-- PROFILE TABLET -->
     <div class="profile-tablet">
@@ -1009,39 +1306,13 @@ a { text-decoration: none; color: inherit; }
 
       <div class="profile-info">
         <div class="profile-name">Rafael Wolff</div>
-        <div class="profile-class">Chosen Undead · Video Editor</div>
         <div class="profile-stat">
           <span class="profile-stat-n">2+</span>
           <span class="profile-stat-l">Years of Trial</span>
         </div>
       </div>
-
-      <div class="attrs-panel">
-        <div class="attrs-label">⚔ Weapons</div>
-        <div class="attrs-row">
-          <div class="attr-item">
-            <img src="assets/premiere-pro.png" alt="Premiere Pro">
-            <span>Premiere</span>
-          </div>
-          <div class="attr-item">
-            <img src="assets/after-effects.png" alt="After Effects">
-            <span>After FX</span>
-          </div>
-          <div class="attr-item">
-            <img src="assets/photoshop.png" alt="Photoshop">
-            <span>Photoshop</span>
-          </div>
-          <div class="attr-item">
-            <div class="attr-badge ai">Ai</div>
-            <span>Illustrator</span>
-          </div>
-          <div class="attr-item">
-            <div class="attr-badge me">Me</div>
-            <span>Media Encoder</span>
-          </div>
-        </div>
-      </div>
-    </div>
+        <p class="profile-bio">I work at Grupo Zeus do Brasil, a group of 6 companies, on the marketing team, creating content for Sólida, Zeus do Brasil, Segurimax and Alicerce.</p>
+</div>
 
     <!-- FEATURED VIDEO -->
     <div class="scroll-wrap">
@@ -1069,12 +1340,12 @@ a { text-decoration: none; color: inherit; }
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <div class="rune-divider">⚜ long form ⚜</div>
 
 <!-- LONG FORM -->
-<div class="section">
+<div class="section" id="long">
   <div class="sec-eyebrow">Ancient Scrolls</div>
   <div class="sec-title">Long <span class="dim">Form</span></div>
   <div class="lf-tabs" id="lfTabs">
@@ -1088,22 +1359,38 @@ a { text-decoration: none; color: inherit; }
 <div class="rune-divider">⚜ short form ⚜</div>
 
 <!-- SHORT FORM -->
-<div class="section">
+<div class="section" id="short">
   <div class="sec-eyebrow">Soul Vessels</div>
   <div class="sec-title">Short <span class="dim">Form</span></div>
-  <div class="vessels-track" id="vesselsTrack"></div>
-  <div class="vessels-nav">
-    <button class="vessel-nav-btn" id="prevVessel">‹</button>
-    <button class="vessel-nav-btn" id="nextVessel">›</button>
+
+  <div class="demo">
+    <div class="demo-list">
+      <button class="demo-tab active" data-platform="yt" type="button">
+        <span class="demo-num">01</span>
+        <span class="demo-txt"><b>YouTube Shorts</b><em>Vertical edits built for YouTube</em></span>
+      </button>
+      <button class="demo-tab" data-platform="reels" type="button">
+        <span class="demo-num">02</span>
+        <span class="demo-txt"><b>Instagram Reels</b><em>Vertical edits built for Reels</em></span>
+      </button>
+    </div>
+    <div class="demo-stage">
+      <div class="demo-head"><span><i class="hs-dot"></i> PREVIEW</span><span>9:16</span></div>
+      <div class="vessels-view"><div class="vessels-track" id="vesselsTrack"></div></div>
+      <div class="vessels-nav">
+        <button class="vessel-nav-btn" id="prevVessel">‹</button>
+        <button class="vessel-nav-btn" id="nextVessel">›</button>
+      </div>
+      <div class="demo-tags"><span>Animated captions</span><span>Color grading</span><span>Hook-focused cuts</span></div>
+      <div class="demo-empty" id="demoEmpty">Em breve</div>
+    </div>
   </div>
 </div>
 
 <div class="rune-divider">⚜ offerings ⚜</div>
 
-<div class="rune-divider">⚜ offerings ⚜</div>
-
 <!-- PLANS -->
-<div class="section">
+<div class="section" id="pricing">
   <div class="sec-eyebrow">The Offerings</div>
   <div class="sec-title">Editing <span class="dim">Packages</span></div>
 
@@ -1126,11 +1413,11 @@ a { text-decoration: none; color: inherit; }
       <div class="plan-price">$15<span class="plan-unit">/video</span></div>
       <div class="plan-desc">One short-form video, fully edited and ready to upload. Perfect to test the quality.</div>
       <ul class="plan-perks">
-        <li>✦ Animated captions</li>
-        <li>✦ Color grading</li>
-        <li>✦ Sound design</li>
-        <li>✦ Hook-focused cuts</li>
-        <li>✦ 1 revision included</li>
+        <li><span class="chk">✓</span> Animated captions</li>
+        <li><span class="chk">✓</span> Color grading</li>
+        <li><span class="chk">✓</span> Sound design</li>
+        <li><span class="chk">✓</span> Hook-focused cuts</li>
+        <li><span class="chk">✓</span> 1 revision included</li>
       </ul>
       <a href="mailto:rafaelwolffluizx@gmail.com" class="plan-btn">Get Started</a>
     </div>
@@ -1142,10 +1429,10 @@ a { text-decoration: none; color: inherit; }
       <div class="plan-sub">$127.50 total · Save $22.50</div>
       <div class="plan-desc">A solid monthly pack for creators who post consistently and want to grow their audience.</div>
       <ul class="plan-perks">
-        <li>✦ Everything in 1 Short</li>
-        <li>✦ Priority delivery</li>
-        <li>✦ Consistent style</li>
-        <li>✦ 2 revisions per video</li>
+        <li><span class="chk">✓</span> Everything in 1 Short</li>
+        <li><span class="chk">✓</span> Priority delivery</li>
+        <li><span class="chk">✓</span> Consistent style</li>
+        <li><span class="chk">✓</span> 2 revisions per video</li>
       </ul>
       <a href="mailto:rafaelwolffluizx@gmail.com" class="plan-btn">Get Started</a>
     </div>
@@ -1158,11 +1445,11 @@ a { text-decoration: none; color: inherit; }
       <div class="plan-sub">$195.50 total · Save $59.50</div>
       <div class="plan-desc">Maximum output for creators who go hard. Lowest price, highest volume, fastest growth.</div>
       <ul class="plan-perks">
-        <li>✦ Everything in 10 Shorts</li>
-        <li>✦ Dedicated editor</li>
-        <li>✦ 2 revisions per video</li>
-        <li>✦ Long-term partnership</li>
-        <li>✦ Strategy suggestions</li>
+        <li><span class="chk">✓</span> Everything in 10 Shorts</li>
+        <li><span class="chk">✓</span> Dedicated editor</li>
+        <li><span class="chk">✓</span> 2 revisions per video</li>
+        <li><span class="chk">✓</span> Long-term partnership</li>
+        <li><span class="chk">✓</span> Strategy suggestions</li>
       </ul>
       <a href="mailto:rafaelwolffluizx@gmail.com" class="plan-btn">Get Started</a>
     </div>
@@ -1193,6 +1480,20 @@ a { text-decoration: none; color: inherit; }
     </a>
   </div>
 </div>
+
+<!-- CTA FINAL -->
+<section class="cta-block" id="contact">
+  <div class="cta-panel">
+    <div class="cta-pill"><span class="status-dot"></span>Open to long &amp; short form</div>
+    <div class="cta-points"><span>No commitment</span><span>Free trial available</span><span>Short &amp; long form</span></div>
+    <h2 class="cta-title">Ready to turn your footage into something people <span>keep watching?</span></h2>
+    <p class="cta-sub">Let me edit one video for free. No commitment, just the work.</p>
+    <div class="cta-actions">
+      <a class="cta-primary" href="mailto:rafaelwolffluizx@gmail.com?subject=Free%20trial">Claim free trial ↗</a>
+      <a class="cta-ghost" href="mailto:rafaelwolffluizx@gmail.com">rafaelwolffluizx@gmail.com</a>
+    </div>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <div class="souls-footer">
@@ -1274,9 +1575,10 @@ document.getElementById('enterSite').addEventListener('click', () => {
 // ── FEATURED VIDEOS (com abas) ──
 // tab: 'league' | 'motion' | 'institucional'
 const videos = [
+  { id:'G5yFZHO5zo0', title:"They Weren't Ready for Bot Lane Ahri", desc:'Client Work · Long Form', cat:'Long Form', tab:'league' },
+  { id:'dxqDmeybZ5I', title:"The Nexus Wasn't the Only Thing Destroyed", desc:'Client Work · Long Form', cat:'Long Form', tab:'league' },
   { id:'AF9V-9IzLpI', title:'The Universe Beyond Our Imagination', desc:'Motion Graphics', cat:'Motion Graphics', tab:'league' },
   { id:'pEo9sC0TZrc', title:'Luminous Forest Motion', desc:'Motion Graphics', cat:'Motion Graphics', tab:'league' },
-  { id:'dxqDmeybZ5I', title:"The Nexus Wasn't the Only Thing Destroyed", desc:'Client Work · Long Form', cat:'Long Form', tab:'league' },
   { id:'4go0qy40QHQ', title:'Ranked 5s with Sybil and her hot friends', desc:'Client Work · Long Form', cat:'Long Form', tab:'league' },
   { id:'SAmUFYi7WbI', title:'How are we doing the marketing?', desc:'Alicerce · Motion Graphics', cat:'Motion Graphics', tab:'league' },
   { id:'iWlYaXfH7TQ', title:'Sword Arena Motion Graphics', desc:'Motion Graphics', cat:'Motion Graphics', tab:'motion' },
@@ -1406,36 +1708,103 @@ const shorts = [
   { id:'igBBcqlHqOI', title:'HOW IS SHE SO BLIND?' },
   { id:'dY_M_I2_nIA', title:'Projects in Each State' },
 ];
-let activeV = 0;
+const N = shorts.length;
+const TOTAL = N * 21;
+let pos = N * 10;
+const GAP = 24;
 const vt = document.getElementById('vesselsTrack');
 
-function buildVessel(v,i){
+function buildVessel(i){
   const d = document.createElement('div');
-  d.className='vessel'; d.dataset.index=i;
-  d.innerHTML=`
-    <div class="vessel-media">
-      <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}">
-    </div>
-    <div class="vessel-overlay"><div class="vessel-play">▶</div></div>
-  `;
-  d.addEventListener('click', ()=>{ activeV=i; updateVessels(); });
+  d.className = 'vessel'; d.dataset.index = i;
+  const s = shorts[i % N];
+  d.innerHTML = `<div class="vessel-media"><img loading="lazy" src="https://img.youtube.com/vi/${s.id}/hqdefault.jpg" alt="${s.title}"></div><div class="vessel-overlay"><div class="vessel-play">▶</div></div>`;
+  d.addEventListener('click', () => { pos = i; updateVessels(); });
   return d;
 }
-shorts.forEach((v,i) => vt.appendChild(buildVessel(v,i)));
+for (let i = 0; i < TOTAL; i++) vt.appendChild(buildVessel(i));
 const vessels = vt.querySelectorAll('.vessel');
 
-function updateVessels(){
-  vessels.forEach((v,i)=>{
-    const on = i===activeV;
-    v.classList.toggle('active',on);
-    const m=v.querySelector('.vessel-media');
-    if(on){ m.innerHTML=`<iframe src="https://www.youtube.com/embed/${shorts[i].id}?enablejsapi=1&rel=0&modestbranding=1&autoplay=1&mute=1&loop=1&playlist=${shorts[i].id}" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`; }
-    else { m.innerHTML=`<img src="https://img.youtube.com/vi/${shorts[i].id}/hqdefault.jpg" alt="${shorts[i].title}">`; }
-  });
+function centerVessel(){
+  const view = vt.parentElement;
+  const cardW = vessels[0].offsetWidth;
+  const x = view.clientWidth / 2 - cardW / 2 - pos * (cardW + GAP);
+  vt.style.transform = `translateX(${x}px)`;
 }
+
+function updateVessels(){
+  vessels.forEach((v, i) => {
+    const on = i === pos;
+    v.classList.toggle('active', on);
+    const s = shorts[i % N];
+    const m = v.querySelector('.vessel-media');
+    if (on) {
+      m.innerHTML = `<iframe src="https://www.youtube.com/embed/${s.id}?enablejsapi=1&rel=0&modestbranding=1&autoplay=1&mute=1&loop=1&playlist=${s.id}" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;
+    } else if (!m.querySelector('img')) {
+      m.innerHTML = `<img loading="lazy" src="https://img.youtube.com/vi/${s.id}/hqdefault.jpg" alt="${s.title}">`;
+    }
+  });
+  centerVessel();
+}
+window.addEventListener('resize', centerVessel);
 updateVessels();
-document.getElementById('prevVessel').addEventListener('click',()=>{ activeV=(activeV-1+vessels.length)%vessels.length; updateVessels(); });
-document.getElementById('nextVessel').addEventListener('click',()=>{ activeV=(activeV+1)%vessels.length; updateVessels(); });
+document.getElementById('prevVessel').addEventListener('click', () => { pos--; updateVessels(); });
+document.getElementById('nextVessel').addEventListener('click', () => { pos++; updateVessels(); });
 </script>
+
+<script>
+(function(){
+  // Timecode do REC
+  var rec = document.getElementById('recTC');
+  var secs = 33;
+  if (rec) setInterval(function(){
+    secs++;
+    var m = Math.floor(secs / 60) % 60, s = secs % 60;
+    rec.textContent = 'REC 00:' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0') + ':00';
+  }, 1000);
+
+  // Demonstração: YouTube Shorts x Instagram Reels
+  var demoEmpty = document.getElementById('demoEmpty');
+  var tabs = document.querySelectorAll('.demo-tab');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabs.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      if (btn.dataset.platform === 'yt') {
+        demoEmpty.classList.remove('show');
+      } else {
+        demoEmpty.classList.add('show');
+      }
+    });
+  });
+
+  // Efeito de subir nos cards do Long Form (também nas abas e tags [01] YouTube)
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  function prepCards(){
+    document.querySelectorAll('#longformGrid .lf-card').forEach(function(c, i){
+      if (c.dataset.rise) return;
+      c.dataset.rise = '1';
+      c.classList.add('rise');
+      c.style.transitionDelay = ((i % 3) * 90) + 'ms';
+      var tag = document.createElement('span');
+      tag.className = 'lf-tag';
+      tag.textContent = '[' + String(i + 1).padStart(2,'0') + '] YouTube';
+      c.insertBefore(tag, c.firstChild);
+      io.observe(c);
+    });
+  }
+  var grid = document.getElementById('longformGrid');
+  if (grid) {
+    new MutationObserver(prepCards).observe(grid, { childList: true });
+    prepCards();
+  }
+})();
+</script>
+
+
+
 </body>
 </html>
