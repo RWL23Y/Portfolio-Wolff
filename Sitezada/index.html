@@ -1221,6 +1221,12 @@ html { scroll-behavior: smooth; }
   .hs-services { top: 290px; }
   .hs-exp { top: 585px; }
 }
+
+/* PLAYER NO CENTRO DO HERO (espaço vazio entre serviços e lado direito) */
+.hs-player { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); width: min(860px, 46vw); z-index: 2; }
+.hs-player .hero-grid { display: block !important; grid-template-columns: 1fr !important; }
+.hs-player .scroll-wrap { max-width: none; }
+@media (max-width: 1000px) { .hs-player { display: none; } }
 </style>
 </head>
 <body>
@@ -1328,6 +1334,38 @@ html { scroll-behavior: smooth; }
   
 
   
+
+  <div class="hs-player" id="reel">
+  <div class="hero-grid">
+    
+
+    <!-- FEATURED VIDEO -->
+    <div class="scroll-wrap">
+      <div class="feat-tabs">
+        <button class="feat-tab active" data-tab="league">LEAGUE</button>
+        <button class="feat-tab" data-tab="motion">Motion</button>
+        <button class="feat-tab" data-tab="institucional">Institucional</button>
+      </div>
+      <div class="video-frame">
+        <iframe id="featuredPlayer"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+        <div class="feat-empty" id="featEmpty">Em breve</div>
+      </div>
+      <div class="scroll-info">
+        <div class="scroll-cat" id="featuredCat">Long Form</div>
+        <div class="scroll-row">
+          <div>
+            <div class="scroll-title" id="featuredTitle">All I want is to be a platinum princess!!</div>
+            <div class="scroll-desc" id="featuredDesc">Client Work · Long Form</div>
+          </div>
+          <a href="https://www.youtube.com/watch?v=wUnsI8vVMgs" class="yt-btn" id="featuredLink" target="_blank">Watch</a>
+        </div>
+        <div class="relics-strip" id="relicsStrip"></div>
+      </div>
+    </div>
+  </div>
+  </div>
 </section>
 
 <!-- MARQUEE: CLIENTES E PROGRAMAS -->
@@ -1358,37 +1396,7 @@ html { scroll-behavior: smooth; }
 </div>
 
 <!-- REEL (perfil + player) -->
-<section class="reel" id="reel">
-  <div class="hero-grid">
-    
 
-    <!-- FEATURED VIDEO -->
-    <div class="scroll-wrap">
-      <div class="feat-tabs">
-        <button class="feat-tab active" data-tab="league">LEAGUE</button>
-        <button class="feat-tab" data-tab="motion">Motion</button>
-        <button class="feat-tab" data-tab="institucional">Institucional</button>
-      </div>
-      <div class="video-frame">
-        <iframe id="featuredPlayer"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
-        <div class="feat-empty" id="featEmpty">Em breve</div>
-      </div>
-      <div class="scroll-info">
-        <div class="scroll-cat" id="featuredCat">Long Form</div>
-        <div class="scroll-row">
-          <div>
-            <div class="scroll-title" id="featuredTitle">All I want is to be a platinum princess!!</div>
-            <div class="scroll-desc" id="featuredDesc">Client Work · Long Form</div>
-          </div>
-          <a href="https://www.youtube.com/watch?v=wUnsI8vVMgs" class="yt-btn" id="featuredLink" target="_blank">Watch</a>
-        </div>
-        <div class="relics-strip" id="relicsStrip"></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <div class="rune-divider">⚜ long form ⚜</div>
 
