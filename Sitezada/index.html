@@ -1232,6 +1232,13 @@ html { scroll-behavior: smooth; }
 .demo-empty { overflow: auto; padding: 12px; }
 .demo-empty.show { display: flex; align-items: flex-start; justify-content: center; }
 .demo-empty blockquote { margin: 0 auto; }
+
+/* CORREÇÃO: aba com 1 vídeo não estica o card para a largura toda (evita a miniatura gigante cortada) */
+.longform-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important; overflow: visible; }
+
+/* CORREÇÃO FINAL: aba com 1 único vídeo mostra o card com largura normal, centralizado */
+.longform-grid:has(> .lf-card:only-child) { grid-template-columns: minmax(0, 380px) !important; justify-content: center; }
+.lf-card { max-width: 100%; }
 </style>
 </head>
 <body>
