@@ -1227,6 +1227,11 @@ html { scroll-behavior: smooth; }
 .hs-player .hero-grid { display: block !important; grid-template-columns: 1fr !important; }
 .hs-player .scroll-wrap { max-width: none; }
 @media (max-width: 1000px) { .hs-player { display: none; } }
+
+/* REELS: post do Instagram dentro do painel */
+.demo-empty { overflow: auto; padding: 12px; }
+.demo-empty.show { display: flex; align-items: flex-start; justify-content: center; }
+.demo-empty blockquote { margin: 0 auto; }
 </style>
 </head>
 <body>
@@ -1438,7 +1443,7 @@ html { scroll-behavior: smooth; }
         <button class="vessel-nav-btn" id="nextVessel">›</button>
       </div>
       <div class="demo-tags"><span>Animated captions</span><span>Color grading</span><span>Hook-focused cuts</span></div>
-      <div class="demo-empty" id="demoEmpty">Em breve</div>
+      <div class="demo-empty" id="demoEmpty"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgODdAOz6wH/" data-instgrm-version="14" style="background:#000; border:0; margin:0 auto; max-width:328px; min-width:280px; width:100%;"><a href="https://www.instagram.com/p/DgODdAOz6wH/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
     </div>
   </div>
 </div>
@@ -1631,15 +1636,9 @@ document.getElementById('enterSite').addEventListener('click', () => {
 // ── FEATURED VIDEOS (com abas) ──
 // tab: 'league' | 'motion' | 'institucional'
 const videos = [
-  { id:'G5yFZHO5zo0', title:"They Weren't Ready for Bot Lane Ahri", desc:'Client Work · Long Form', cat:'Long Form', tab:'league' },
-  { id:'dxqDmeybZ5I', title:"The Nexus Wasn't the Only Thing Destroyed", desc:'Client Work · Long Form', cat:'Long Form', tab:'league' },
+  { id:'k8lrME7ZhqA', title:'The Prophetess of Chaos Has Arrived', desc:'Client Work · Long Form', cat:'Long Form', tab:'league' },
   { id:'AF9V-9IzLpI', title:'The Universe Beyond Our Imagination', desc:'Motion Graphics', cat:'Motion Graphics', tab:'league' },
-  { id:'pEo9sC0TZrc', title:'Luminous Forest Motion', desc:'Motion Graphics', cat:'Motion Graphics', tab:'league' },
-  { id:'4go0qy40QHQ', title:'Ranked 5s with Sybil and her hot friends', desc:'Client Work · Long Form', cat:'Long Form', tab:'league' },
   { id:'SAmUFYi7WbI', title:'How are we doing the marketing?', desc:'Alicerce · Motion Graphics', cat:'Motion Graphics', tab:'league' },
-  { id:'iWlYaXfH7TQ', title:'Sword Arena Motion Graphics', desc:'Motion Graphics', cat:'Motion Graphics', tab:'motion' },
-  { id:'pEo9sC0TZrc', title:'Luminous Forest Motion', desc:'Motion Graphics', cat:'Motion Graphics', tab:'motion' },
-  { id:'9EYt7Qr2_Yo', title:'Kingdom', desc:'Motion Graphics', cat:'Motion Graphics', tab:'motion' },
   { id:'AF9V-9IzLpI', title:'The Universe Beyond Our Imagination', desc:'Motion Graphics', cat:'Motion Graphics', tab:'motion' },
   { id:'SAmUFYi7WbI', title:'How are we doing the marketing?', desc:'Institucional', cat:'Institucional', tab:'institucional' },
   { id:'SucymyBAlao', title:'How do we manage incoming requests?', desc:'Institucional', cat:'Institucional', tab:'institucional' },
@@ -1710,9 +1709,7 @@ const longVideos = [
   { id:'H3rJFsLS-QM', title:'Learning Smolder was a LOT harder than I anticipated', cat:'Client Work · Long Form', tab:'games' },
   { id:'dxqDmeybZ5I', title:"The Nexus Wasn't the Only Thing Destroyed", cat:'Client Work · Long Form', tab:'games' },
   { id:'G5yFZHO5zo0', title:'They Weren\'t Ready for Bot Lane Ahri', cat:'Client Work · Long Form', tab:'games' },
-  { id:'iWlYaXfH7TQ', title:'Sword Arena Motion Graphics', cat:'Motion Graphics', tab:'motion' },
-  { id:'pEo9sC0TZrc', title:'Luminous Forest Motion', cat:'Motion Graphics', tab:'motion' },
-  { id:'9EYt7Qr2_Yo', title:'Kingdom', cat:'Motion Graphics', tab:'motion' },
+  { id:'k8lrME7ZhqA', title:'The Prophetess of Chaos Has Arrived', cat:'Client Work · Long Form', tab:'games' },
   { id:'AF9V-9IzLpI', title:'The Universe Beyond Our Imagination', cat:'Motion Graphics', tab:'motion' },
   { id:'SAmUFYi7WbI', title:'How are we doing the marketing?', cat:'Institucional', tab:'institucional' },
   { id:'SucymyBAlao', title:'How do we manage incoming requests?', cat:'Institucional', tab:'institucional' },
@@ -1829,6 +1826,7 @@ document.getElementById('nextVessel').addEventListener('click', () => { pos++; u
         demoEmpty.classList.remove('show');
       } else {
         demoEmpty.classList.add('show');
+        if (window.instgrm) window.instgrm.Embeds.process();
       }
     });
   });
@@ -1862,5 +1860,6 @@ document.getElementById('nextVessel').addEventListener('click', () => { pos++; u
 
 
 
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
