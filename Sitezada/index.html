@@ -1546,6 +1546,11 @@ html { scroll-behavior: smooth; }
       <div class="covenant-name">Sybilcat</div>
       <div class="covenant-subs">Twitch</div>
     </a>
+    <a href="https://www.twitch.tv/solsticereign" class="covenant" target="_blank">
+      <div class="covenant-avatar"><img src="solstice.png" alt="Solsticereign"></div>
+      <div class="covenant-name">Solsticereign</div>
+      <div class="covenant-subs">Twitch</div>
+    </a>
   </div>
 </div>
 
@@ -1713,12 +1718,12 @@ setTab('league');
 
 // ── LONG FORM GRID (com abas) ──
 const longVideos = [
-  { id:'wUnsI8vVMgs', title:'All I want is to be a platinum princess!!', cat:'Client Work · Long Form', tab:'games' },
-  { id:'4go0qy40QHQ', title:'Ranked 5s with Sybil and her hot friends', cat:'Client Work · Long Form', tab:'games' },
-  { id:'H3rJFsLS-QM', title:'Learning Smolder was a LOT harder than I anticipated', cat:'Client Work · Long Form', tab:'games' },
-  { id:'dxqDmeybZ5I', title:"The Nexus Wasn't the Only Thing Destroyed", cat:'Client Work · Long Form', tab:'games' },
-  { id:'G5yFZHO5zo0', title:'They Weren\'t Ready for Bot Lane Ahri', cat:'Client Work · Long Form', tab:'games' },
-  { id:'k8lrME7ZhqA', title:'The Prophetess of Chaos Has Arrived', cat:'Client Work · Long Form', tab:'games' },
+  { id:'wUnsI8vVMgs', title:'All I want is to be a platinum princess!!', cat:'Client Work · Long Form', tab:'games', creator:{ name:'sybilcat', avatar:'sybilicone.png' } },
+  { id:'4go0qy40QHQ', title:'Ranked 5s with Sybil and her hot friends', cat:'Client Work · Long Form', tab:'games', creator:{ name:'sybilcat', avatar:'sybilicone.png' } },
+  { id:'H3rJFsLS-QM', title:'Learning Smolder was a LOT harder than I anticipated', cat:'Client Work · Long Form', tab:'games', creator:{ name:'sybilcat', avatar:'sybilicone.png' } },
+  { id:'dxqDmeybZ5I', title:"The Nexus Wasn't the Only Thing Destroyed", cat:'Client Work · Long Form', tab:'games', creator:{ name:'sybilcat', avatar:'sybilicone.png' } },
+  { id:'G5yFZHO5zo0', title:'They Weren\'t Ready for Bot Lane Ahri', cat:'Client Work · Long Form', tab:'games', creator:{ name:'sybilcat', avatar:'sybilicone.png' } },
+  { id:'k8lrME7ZhqA', title:'The Prophetess of Chaos Has Arrived', cat:'Client Work · Long Form', tab:'games', creator:{ name:'sybilcat', avatar:'sybilicone.png' } },
   { id:'AF9V-9IzLpI', title:'The Universe Beyond Our Imagination', cat:'Motion Graphics', tab:'motion' },
   { id:'SAmUFYi7WbI', title:'How are we doing the marketing?', cat:'Institucional', tab:'institucional' },
   { id:'SucymyBAlao', title:'How do we manage incoming requests?', cat:'Institucional', tab:'institucional' },
@@ -1742,7 +1747,9 @@ function renderLongForm(tab){
     const card = document.createElement('div');
     card.className = 'lf-card';
     const creator = v.creator
-      ? `<a class="lf-creator" href="${v.creator.url}" target="_blank" rel="noopener"><img src="${v.creator.avatar}" alt="${v.creator.name}"><span>${v.creator.name}</span></a>`
+      ? (v.creator.url
+          ? `<a class="lf-creator" href="${v.creator.url}" target="_blank" rel="noopener"><img src="${v.creator.avatar}" alt="${v.creator.name}"><span>${v.creator.name}</span></a>`
+          : `<span class="lf-creator"><img src="${v.creator.avatar}" alt="${v.creator.name}"><span>${v.creator.name}</span></span>`)
       : '';
     card.innerHTML = `
       <a class="lf-thumb-link" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
