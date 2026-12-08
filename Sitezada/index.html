@@ -1249,6 +1249,11 @@ html { scroll-behavior: smooth; }
 /* CORREÇÃO: com 1 vídeo na aba, a miniatura da faixa não estica para a largura toda */
 .relics-strip { justify-content: flex-start; }
 .relics-strip .relic { flex: 0 0 150px; max-width: 150px; aspect-ratio: 16/9; height: auto; }
+
+/* ÍCONE DO CRIADOR SEMPRE NA PARTE DE BAIXO DO CARD */
+.lf-card { display: flex; flex-direction: column; }
+.lf-card .lf-info { flex: 1; display: flex; flex-direction: column; }
+.lf-card .lf-creator { margin-top: auto; align-self: flex-start; }
 </style>
 </head>
 <body>
