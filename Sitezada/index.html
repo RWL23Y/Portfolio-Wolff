@@ -1254,6 +1254,16 @@ html { scroll-behavior: smooth; }
 .lf-card { display: flex; flex-direction: column; }
 .lf-card .lf-info { flex: 1; display: flex; flex-direction: column; }
 .lf-card .lf-creator { margin-top: auto; align-self: flex-start; }
+
+/* FEEDBACK: prints em cards; clique abre em tamanho maior */
+.fb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 10px; }
+.fb-card { margin: 0; cursor: zoom-in; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #0c0a08; transition: border-color .25s, transform .25s; }
+.fb-card:hover { border-color: var(--ember); transform: translateY(-4px); }
+.fb-card img { display: block; width: 100%; height: auto; }
+.fb-lightbox { position: fixed; inset: 0; z-index: 900; display: none; align-items: center; justify-content: center; padding: 28px; background: rgba(0,0,0,.88); cursor: zoom-out; }
+.fb-lightbox.open { display: flex; }
+.fb-lightbox img { max-width: 100%; max-height: 92vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+@media (max-width: 900px) { .fb-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -1299,6 +1309,7 @@ html { scroll-behavior: smooth; }
   <div class="tn-links">
     <a href="#short">Short Form</a>
     <a href="#long">Long Form</a>
+    <a href="#feedback">Feedback</a>
     <a href="#pricing">Pricing</a>
     <a href="#contact">Contact</a>
   </div>
@@ -1459,6 +1470,19 @@ html { scroll-behavior: smooth; }
     </div>
   </div>
 </div>
+
+<!-- FEEDBACK -->
+<div class="section" id="feedback">
+  <div class="sec-eyebrow">Feedback</div>
+  <div class="sec-title">Client <span class="dim">Words</span></div>
+  <div class="fb-grid">
+    <figure class="fb-card" data-full="feedback-1.png"><img src="feedback-1.png" alt="Feedback no Discord" loading="lazy"></figure>
+    <figure class="fb-card" data-full="feedback-2.png"><img src="feedback-2.png" alt="Feedback por mensagem" loading="lazy"></figure>
+    <figure class="fb-card" data-full="feedback-3.png"><img src="feedback-3.png" alt="Feedback por mensagem" loading="lazy"></figure>
+  </div>
+</div>
+
+<div class="fb-lightbox" id="fbLightbox" aria-hidden="true"><img id="fbLightboxImg" alt=""></div>
 
 <div class="rune-divider">⚜ offerings ⚜</div>
 
@@ -1887,5 +1911,23 @@ document.getElementById('nextVessel').addEventListener('click', () => { pos++; u
 
 
 <script async src="https://www.instagram.com/embed.js"></script>
+
+<script>
+(function(){
+  var box = document.getElementById('fbLightbox');
+  var big = document.getElementById('fbLightboxImg');
+  function close(){ box.classList.remove('open'); box.setAttribute('aria-hidden','true'); }
+  document.querySelectorAll('.fb-card').forEach(function(c){
+    c.addEventListener('click', function(){
+      big.src = c.getAttribute('data-full');
+      box.classList.add('open');
+      box.setAttribute('aria-hidden','false');
+    });
+  });
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+})();
+</script>
+
 </body>
 </html>
